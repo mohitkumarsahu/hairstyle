@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.txt
+!README.md
+!requirements.txt

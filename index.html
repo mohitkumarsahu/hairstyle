@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleMorph AI — Revolutionary Hairstyle Transformation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #080a0f;
+      --surface: #0f1219;
+      --surface2: #161a24;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-act: rgba(234, 179, 8, 0.4);
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --accent: #eab308;
+      --accent2: #f59e0b;
+      --gold: #fbbf24;
+      --danger: #ef4444;
+      --success: #10b981;
+      --radius: 16px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background mesh ─────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% -10%, rgba(234, 179, 8, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 110%, rgba(245, 158, 11, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(251, 191, 36, 0.03) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── Layout ──────────────────────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* ── Header ──────────────────────────────────────────────────── */
+    header {
+      text-align: center;
+      padding: 3rem 0 2.5rem;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-emoji {
+      font-size: 0.9em;
+      -webkit-text-fill-color: initial;
+    }
+
+    .tagline {
+      margin-top: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      border: 1px solid rgba(234, 179, 8, 0.2);
+      color: #fbbf24;
+      background: rgba(234, 179, 8, 0.05);
+    }
+
+    .badge.blue {
+      border-color: rgba(234, 179, 8, 0.3);
+      color: #fbbf24;
+      background: rgba(234, 179, 8, 0.1);
+    }
+
+    /* ── Panel ───────────────────────────────────────────────────── */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      animation: fadeUp 0.28s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── Form Elements ───────────────────────────────────────────── */
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── Upload Zone ─────────────────────────────────────────────── */
+    .upload-zone {
+      position: relative;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--surface2);
+      overflow: hidden;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.drag-over {
+      border-color: var(--border-act);
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .upload-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .upload-text strong {
+      color: var(--accent2);
+    }
+
+    .upload-preview {
+      display: none;
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    .upload-preview img {
+      width: 256px;
+      height: 256px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--danger);
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ── Form Stack ──────────────────────────────────────────────── */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Generate Button ─────────────────────────────────────────── */
+    .btn-generate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      margin-top: 2rem;
+      padding: 1.1rem 1.5rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      color: #000;
+      box-shadow: 0 4px 20px rgba(234, 179, 8, 0.25);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-generate:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(234, 179, 8, 0.35);
+    }
+
+    .btn-generate:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* ── Spinner ─────────────────────────────────────────────────── */
+    .spinner {
+      display: none;
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ── Status Bar ──────────────────────────────────────────────── */
+    .status-bar {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+    }
+
+    .status-bar.loading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(59, 130, 246, 0.08);
+      border-color: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    .status-bar.error {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+    }
+
+    /* ── Result Card ─────────────────────────────────────────────── */
+    #result-section {
+      display: none;
+      margin-top: 2.5rem;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .result-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .result-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .result-image-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      line-height: 0;
+    }
+
+    .result-image-wrap img {
+      width: 256px;
+      height: 256px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .result-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    /* ── Tile-based Reveal ──────────────────────────────────────── */
+    .tile-container {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .tile {
+      background: var(--surface2);
+      transition: opacity 0.2s+ cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tile.revealed {
+      opacity: 0;
+    }
+
+    /* ── Skeleton / Building State ──────────────────────────────── */
+    .skeleton-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skeleton-image {
+      width: 256px;
+      height: 256px;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 0 auto;
+    }
+
+    .skeleton-image::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        left: 200%;
+      }
+    }
+
+    .building-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent2);
+      text-transform: uppercase;
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    /* ── Progress Bar ───────────────────────────────────────────── */
+    .progress-container {
+      width: 80%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .progress-text {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── Actions ────────────────────────────────────────────────── */
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .btn-action {
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-action:hover {
+      border-color: var(--border-act);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .btn-action.primary {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.15));
+      border-color: rgba(99, 179, 237, 0.35);
+      color: #93c5fd;
+    }
+
+    /* ── Language Checkboxes ─────────────────────────────────────── */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+
+    .lang-cb {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      padding: 0.25rem 0;
+    }
+
+    .lang-cb input {
+      accent-color: var(--accent);
+      cursor: pointer;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ── Mode indicator dot ──────────────────────────────────────── */
+    .mode-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      color: #22d3ee;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* ── Mode Tabs ──────────────────────────────────────────────── */
+    .mode-tabs {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 0.75rem 0.25rem;
+      position: relative;
+    }
+
+    .mode-tab.active {
+      color: var(--accent2);
+    }
+
+    .mode-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent2);
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    }
+
+    /* ── Input Fields ───────────────────────────────────────────── */
+    .input-field {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--border-act);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    textarea.input-field {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    select.input-field {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.3)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.8rem center;
+      background-size: 1.1rem;
+    }
+
+    @media (max-width: 640px) {
+      .result-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Facebook Modal ─────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .modal-content {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      padding: 2.5rem;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+      animation: slideUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+    }
+
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h3 {
+      font-family: 'Syne', sans-serif;
+      margin: 0;
+      font-size: 1.4rem;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .close-modal {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close-modal:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .fb-page-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .fb-page-item:hover {
+      border-color: var(--accent2);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .fb-page-item input {
+      accent-color: var(--accent2);
+      width: 18px;
+      height: 18px;
+    }
+
+    .fb-page-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .post-results {
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+    }
+
+    .res-item {
+        padding: 0.5rem;
+        border-radius: 6px;
+        margin-bottom: 0.4rem;
+        display: flex;
+        justify-content: space-between;
+    }
+    .res-success { background: rgba(34, 197, 94, 0.1); color: #4ade80; }
+    .res-error { background: rgba(239, 68, 68, 0.1); color: #f87171; }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+    <header>
+      <div class="logo"><span class="logo-emoji">💇‍♀️</span> StyleMorph AI</div>
+      <p class="tagline">Revolutionary AI Hairstyle Transformation</p>
+      <div class="badge-row">
+        <span class="badge blue">Ultra-High Precision</span>
+        <span class="badge">Identity Preservation</span>
+      </div>
+    </header>
+
+    <div class="panel">
+      <!-- Mode Tabs Hidden for focused UI -->
+      <div class="mode-tabs">
+        <div class="mode-tab" id="tab-ad" onclick="setMode('ad')" style="display: none;">Advertisement Studio</div>
+        <div class="mode-tab active" id="tab-hair" onclick="setMode('hair')">Hairstyle Studio</div>
+        <div class="mode-tab" id="tab-beard" onclick="setMode('beard')">Beard Studio</div>
+      </div>
+
+      <div id="mode-indicator-ad" class="mode-indicator" style="display: none;"><span class="dot"></span>Image-Advertisement Engine</div>
+      <div id="mode-indicator-hair" class="mode-indicator" style="border-color: rgba(234, 179, 8, 0.3); color: #fbbf24; background: rgba(234, 179, 8, 0.1);"><span class="dot"></span>Precision Styling Engine Active</div>
+      <div id="mode-indicator-beard" class="mode-indicator" style="display: none; border-color: rgba(234, 179, 8, 0.3); color: #fbbf24; background: rgba(234, 179, 8, 0.1);"><span class="dot"></span>Facial Hair Transformation Active</div>
+
+      <div class="form-group">
+        <label>Upload Face Photo</label>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="file-input" accept="image/*" />
+          <span class="upload-icon">📂</span>
+          <p class="upload-text">Drop image here or <strong>click to browse</strong></p>
+          <div class="upload-preview" id="preview-container">
+            <img id="preview-img" src="" alt="preview" />
+            <button class="remove-btn" onclick="clearFile()">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ad-options" style="display: none;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem;">
+          <div class="form-group">
+            <label>Current Language</label>
+            <div class="lang-grid" id="source-langs">
+              <label class="lang-cb"><input type="radio" name="source_lang_radio" value="Hindi"> Hindi</label>
+              <label class="lang-cb"><input type="radio" name="source_lang_radio" value="English" checked> English</label>
+              <label class="lang-cb"><input type="radio" name="source_lang_radio" value="Telugu"> Telugu</label>
+              <label class="lang-cb"><input type="radio" name="source_lang_radio" value="Tamil"> Tamil</label>
+              <label class="lang-cb"><input type="radio" name="source_lang_radio" value="Malayalam"> Malayalam</label>
+              <label class="lang-cb"><input type="radio" name="source_lang_radio" value="Kannada"> Kannada</label>
+              <label class="lang-cb"><input type="radio" name="source_lang_radio" value="Odia"> Odia</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Target Language</label>
+            <div class="lang-grid" id="target-langs">
+              <label class="lang-cb"><input type="checkbox" name="target_lang_cb" value="Hindi"
+                  onchange="limitSelection(this)" checked> Hindi</label>
+              <label class="lang-cb"><input type="checkbox" name="target_lang_cb" value="English"
+                  onchange="limitSelection(this)"> English</label>
+              <label class="lang-cb"><input type="checkbox" name="target_lang_cb" value="Telugu"
+                  onchange="limitSelection(this)"> Telugu</label>
+              <label class="lang-cb"><input type="checkbox" name="target_lang_cb" value="Tamil"
+                  onchange="limitSelection(this)"> Tamil</label>
+              <label class="lang-cb"><input type="checkbox" name="target_lang_cb" value="Malayalam"
+                  onchange="limitSelection(this)"> Malayalam</label>
+              <label class="lang-cb"><input type="checkbox" name="target_lang_cb" value="Kannada"
+                  onchange="limitSelection(this)"> Kannada</label>
+              <label class="lang-cb"><input type="checkbox" name="target_lang_cb" value="Odia"
+                  onchange="limitSelection(this)"> Odia</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hair-options" style="display: block;">
+        <div class="form-group">
+          <label>Describe Your New Style</label>
+          <textarea id="hair-desc" class="input-field" placeholder="e.g. Elegant soft waves with honey highlights, shorter textured layers..."></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem;">
+          <div class="form-group">
+            <label>Hair Color</label>
+            <input type="text" id="hair-color" class="input-field" value="keep original">
+          </div>
+          <div class="form-group">
+            <label>Intensity</label>
+            <select id="hair-intensity" class="input-field">
+              <option value="subtle tweak">Subtle Tweak</option>
+              <option value="moderate change" selected>Moderate Change</option>
+              <option value="bold transformation">Bold Transformation</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Style Direction</label>
+          <input type="text" id="hair-direction" class="input-field" placeholder="e.g. more voluminous, sleeker, softer, textured">
+        </div>
+      </div>
+
+      <div id="beard-options" style="display: none;">
+        <div class="form-group">
+          <label>Describe Your Beard Style</label>
+          <textarea id="beard-desc" class="input-field" placeholder="e.g. Thick Viking beard, rugged 3-day stubble, sharp Van Dyke style..."></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem;">
+          <div class="form-group">
+            <label>Beard Color</label>
+            <input type="text" id="beard-color" class="input-field" value="keep original">
+          </div>
+          <div class="form-group">
+            <label>Beard Style</label>
+            <input type="text" id="beard-style" class="input-field" value="neatly trimmed">
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-generate" id="btn-generate" onclick="generate()">
+        <div class="spinner" id="spinner"></div>
+        <span id="btn-label">✨ Generate Image</span>
+      </button>
+      <div class="status-bar" id="status-bar"></div>
+    </div>
+
+    <div id="result-section">
+      <div class="result-header">
+        <span class="result-title" id="result-title-main">Transformation Results</span>
+        <span class="result-meta" id="result-meta"></span>
+      </div>
+      <div id="result-grid" class="result-grid">
+        <!-- Building/Streaming skeletons will appear here -->
+      </div>
+      <div id="clear-container" style="margin-top: 2rem; text-align: center; display: none;">
+        <button class="btn-action" style="display: inline-flex; width: auto; padding: 0.8rem 2rem;"
+          onclick="clearResult()">✕ Clear All Results</button>
+      </div>
+    </div>
+
+    <!-- Facebook Modal -->
+    <div id="fb-modal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Select Facebook Pages</h3>
+          <button class="close-modal" onclick="closeFBModal()">✕</button>
+        </div>
+        
+        <div id="fb-loading" style="text-align: center; padding: 2rem; display: none;">
+            <div class="spinner" style="display: inline-block; margin-bottom: 1rem; border-top-color: var(--accent2);"></div>
+            <p style="color: var(--muted); font-size: 0.9rem;">Fetching your pages...</p>
+        </div>
+
+        <div id="fb-pages-container" style="max-height: 300px; overflow-y: auto; margin-bottom: 1.5rem;">
+            <!-- Page items injected here -->
+        </div>
+
+        <div id="fb-results-container" class="post-results" style="display: none;">
+            <!-- Posting results here -->
+        </div>
+
+        <button class="btn-generate" id="btn-fb-confirm" onclick="confirmFBPosting()">
+          <div class="spinner" id="fb-confirm-spinner"></div>
+          <span id="fb-confirm-label">🚀 Post to Selected Pages</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API_BASE = window.location.origin;
+    let currentMode = 'hair';
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('tab-ad').classList.toggle('active', mode === 'ad');
+      document.getElementById('tab-hair').classList.toggle('active', mode === 'hair');
+      document.getElementById('tab-beard').classList.toggle('active', mode === 'beard');
+      
+      document.getElementById('ad-options').style.display = mode === 'ad' ? 'block' : 'none';
+      document.getElementById('hair-options').style.display = mode === 'hair' ? 'block' : 'none';
+      document.getElementById('beard-options').style.display = mode === 'beard' ? 'block' : 'none';
+      
+      document.getElementById('mode-indicator-ad').style.display = mode === 'ad' ? 'inline-flex' : 'none';
+      document.getElementById('mode-indicator-hair').style.display = mode === 'hair' ? 'inline-flex' : 'none';
+      document.getElementById('mode-indicator-beard').style.display = mode === 'beard' ? 'inline-flex' : 'none';
+      
+      const title = document.getElementById('result-title-main');
+      if (title) {
+        if (mode === 'ad') title.textContent = 'Localized Results';
+        else if (mode === 'hair') title.textContent = 'Hairstyle Results';
+        else title.textContent = 'Beard Results';
+      }
+    }
+
+    const fileInput = document.getElementById('file-input');
+    const previewContainer = document.getElementById('preview-container');
+    const previewImg = document.getElementById('preview-img');
+    const uploadZone = document.getElementById('upload-zone');
+
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      previewImg.src = URL.createObjectURL(file);
+      previewContainer.style.display = 'block';
+    });
+
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+    uploadZone.addEventListener('drop', e => {
+      e.preventDefault(); uploadZone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      fileInput.files = e.dataTransfer.files;
+      previewImg.src = URL.createObjectURL(file);
+      previewContainer.style.display = 'block';
+    });
+
+    function clearFile() {
+      fileInput.value = '';
+      previewImg.src = '';
+      previewContainer.style.display = 'none';
+    }
+
+    function limitSelection(checkbox) {
+      const checked = document.querySelectorAll('input[name="target_lang_cb"]:checked');
+      if (checked.length > 3) {
+        checkbox.checked = false;
+        showError('Maximum 3 target languages allowed.');
+      } else {
+        clearStatus();
+      }
+    }
+
+    function setLoading(on, message = 'Processing multi-language generation…') {
+      const btn = document.getElementById('btn-generate');
+      const spinner = document.getElementById('spinner');
+      const label = document.getElementById('btn-label');
+      const bar = document.getElementById('status-bar');
+
+      btn.disabled = on;
+      spinner.style.display = on ? 'block' : 'none';
+      if (on) {
+        label.textContent = 'Processing…';
+        bar.className = 'status-bar loading';
+        bar.innerHTML = `<div class="spinner" style="display:block;width:16px;height:16px;"></div>${message}`;
+        bar.style.display = 'flex';
+      } else {
+        label.textContent = '✨ Generate Image';
+      }
+    }
+
+    function showError(msg) {
+      const bar = document.getElementById('status-bar');
+      bar.className = 'status-bar error';
+      bar.innerHTML = `⚠️ ${msg}`;
+      bar.style.display = 'flex';
+    }
+
+    function clearStatus() {
+      const bar = document.getElementById('status-bar');
+      bar.style.display = 'none';
+    }
+
+    // ─── Real-time Streaming & Reveal Logic ─────────────────────────
+    let progressIntervals = {};
+
+    function startBuildingSkeleton(lang) {
+      const grid = document.getElementById('result-grid');
+      const skeleton = document.createElement('div');
+      skeleton.className = 'skeleton-card';
+      skeleton.id = `card-${lang}`;
+      skeleton.innerHTML = `
+        <div style="font-size: 0.72rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--muted); text-transform: uppercase;">
+          Target: ${lang}
+        </div>
+        <div class="skeleton-image">
+          <span class="building-label">Building Image...</span>
+          <div class="progress-container">
+            <div class="progress-bar" id="pb-${lang}"></div>
+          </div>
+          <span class="progress-text" id="pt-${lang}">0%</span>
+        </div>
+      `;
+      grid.appendChild(skeleton);
+
+      let p = 0;
+      progressIntervals[lang] = setInterval(() => {
+        if (p < 95) {
+          p += Math.random() * 1.5;
+          const bar = document.getElementById(`pb-${lang}`);
+          const text = document.getElementById(`pt-${lang}`);
+          if (bar) bar.style.width = `${p}%`;
+          if (text) text.innerText = `${Math.floor(p)}%`;
+        }
+      }, 500);
+    }
+
+    function injectFinalResult(res) {
+      console.log('Injecting result for:', res.language);
+      const card = document.getElementById(`card-${res.language}`);
+      if (!card) {
+        console.error(`Card for ${res.language} not found!`);
+        return;
+      }
+
+      clearInterval(progressIntervals[res.language]);
+      const blobUrl = `data:image/png;base64,${res.image}`;
+
+      card.className = 'result-card';
+      card.innerHTML = `
+        <div style="font-size: 0.72rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent2); text-transform: uppercase;">
+          Target: ${res.language}
+        </div>
+        <div class="result-image-wrap">
+          <img src="${blobUrl}" alt="Result" style="display: block; width: 100%;">
+          <!-- Tile Overlay for Reveal Effect -->
+          <div class="tile-container" id="tiles-${res.language}">
+            ${Array(16).fill('<div class="tile"></div>').join('')}
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-action primary" onclick="downloadSingle('${blobUrl}', '${res.language}')">⬇ Download</button>
+          <button class="btn-action" onclick="useSingleAsInput('${blobUrl}')">↩ Use as Input</button>
+          <button class="btn-action" onclick="generateMultiAngle('${blobUrl}', '${res.language}')" id="btn-angle-${res.language}">📸 Multi-Angle View</button>
+        </div>
+        
+        <!-- Facebook Post Section -->
+        <div style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border);">
+          <label style="font-size: 0.65rem; color: var(--muted); display: block; margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Post Caption</label>
+          <textarea id="caption-${res.language}" class="input-field" style="min-height: 50px; font-size: 0.85rem; padding: 0.6rem; border-radius: 8px;" placeholder="What's on your mind?"></textarea>
+          <button class="btn-action" id="btn-fb-${res.language}" style="width: 100%; margin-top: 0.75rem; background: #1877F2; color: white; border: none; font-weight: 700;" onclick="postToFacebook('${blobUrl}', '${res.language}')">
+             Post to Facebook
+          </button>
+        </div>
+      `;
+
+      // Force reveal tiles quickly
+      setTimeout(() => {
+        revealTiles(`tiles-${res.language}`);
+      }, 100);
+
+      // Safety fallback: reveal everything after 2 seconds
+      setTimeout(() => {
+        const container = document.getElementById(`tiles-${res.language}`);
+        if (container) {
+          container.querySelectorAll('.tile').forEach(t => t.classList.add('revealed'));
+        }
+      }, 2000);
+
+      document.getElementById('clear-container').style.display = 'block';
+    }
+
+    function revealTiles(containerId) {
+      const container = document.getElementById(containerId);
+      const tiles = Array.from(container.querySelectorAll('.tile'));
+
+      // Shuffle tiles for random reveal order
+      for (let i = tiles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+      }
+
+      tiles.forEach((tile, index) => {
+        setTimeout(() => {
+          tile.classList.add('revealed');
+        }, index * 45); // progressive delay
+      });
+    }
+
+    async function generate() {
+      clearStatus();
+      if (!fileInput.files[0]) { showError('Please upload an image.'); return; }
+
+      const grid = document.getElementById('result-grid');
+      grid.innerHTML = '';
+      document.getElementById('result-section').style.display = 'block';
+      document.getElementById('clear-container').style.display = 'none';
+
+      const t0 = Date.now();
+      setLoading(true, currentMode === 'ad' ? 'Processing multi-language generation…' : 'Transforming hairstyle…');
+
+      if (currentMode === 'ad') {
+        const targets = Array.from(document.querySelectorAll('input[name="target_lang_cb"]:checked')).map(cb => cb.value);
+        const sourceLang = document.querySelector('input[name="source_lang_radio"]:checked')?.value;
+        if (!sourceLang || targets.length === 0) { showError('Please select languages.'); setLoading(false); return; }
+
+        targets.forEach(lang => startBuildingSkeleton(lang));
+
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+        formData.append('prompt', "REFINE THE IMAGE");
+        formData.append('source_lang', sourceLang);
+        formData.append('target_lang', targets.join(','));
+
+        try {
+          const response = await fetch(`${API_BASE}/generate`, { method: 'POST', body: formData });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+              if (!line.trim()) continue;
+              const res = JSON.parse(line);
+              if (res.error) throw new Error(res.error);
+              injectFinalResult(res);
+
+              const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+              document.getElementById('result-meta').textContent = `Streaming Mode · Last update: ${elapsed}s`;
+            }
+          }
+        } catch (err) {
+          showError(err.message);
+        } finally {
+          setLoading(false);
+        }
+      } else if (currentMode === 'hair') {
+        // Hairstyle Mode (with 3 variants)
+        const styleDesc = document.getElementById('hair-desc').value.trim();
+        if (!styleDesc) { showError('Please describe the hairstyle.'); setLoading(false); return; }
+
+        // Start 3 skeletons
+        startBuildingSkeleton('Variant 1');
+        startBuildingSkeleton('Variant 2');
+        startBuildingSkeleton('Variant 3');
+
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+        formData.append('style_desc', styleDesc);
+        formData.append('hair_color', document.getElementById('hair-color').value);
+        formData.append('intensity', document.getElementById('hair-intensity').value);
+        formData.append('style_direction', document.getElementById('hair-direction').value);
+
+        try {
+          const response = await fetch(`${API_BASE}/hairstyle`, { method: 'POST', body: formData });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+              if (!line.trim()) continue;
+              const res = JSON.parse(line);
+              if (res.error) throw new Error(res.error);
+              injectFinalResult(res);
+              
+              const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+              document.getElementById('result-meta').textContent = `Hairstyle Mode · Variants building: ${elapsed}s`;
+            }
+          }
+        } catch (err) {
+          showError(err.message);
+          // Cleanup skeletons on error
+          ['Variant 1', 'Variant 2', 'Variant 3'].forEach(v => {
+            const card = document.getElementById(`card-${v}`);
+            if (card) card.remove();
+          });
+        } finally {
+          setLoading(false);
+        }
+      } else if (currentMode === 'beard') {
+        // Beard Mode (with 3 variants)
+        const beardDesc = document.getElementById('beard-desc').value.trim();
+        if (!beardDesc) { showError('Please describe the beard style.'); setLoading(false); return; }
+
+        // Start 3 skeletons
+        startBuildingSkeleton('Variant 1');
+        startBuildingSkeleton('Variant 2');
+        startBuildingSkeleton('Variant 3');
+
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+        formData.append('beard_desc', beardDesc);
+        formData.append('beard_color', document.getElementById('beard-color').value);
+        formData.append('beard_style', document.getElementById('beard-style').value);
+
+        try {
+          const response = await fetch(`${API_BASE}/beard`, { method: 'POST', body: formData });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+              if (!line.trim()) continue;
+              const res = JSON.parse(line);
+              if (res.error) throw new Error(res.error);
+              injectFinalResult(res);
+              
+              const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+              document.getElementById('result-meta').textContent = `Beard Mode · Variants building: ${elapsed}s`;
+            }
+          }
+        } catch (err) {
+          showError(err.message);
+          // Cleanup skeletons on error
+          ['Variant 1', 'Variant 2', 'Variant 3'].forEach(v => {
+            const card = document.getElementById(`card-${v}`);
+            if (card) card.remove();
+          });
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function downloadSingle(url, lang) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `translation-${lang}-${Date.now()}.png`;
+      a.click();
+    }
+
+    function useSingleAsInput(url) {
+      fetch(url).then(r => r.blob()).then(blob => {
+        const file = new File([blob], 'result.png', { type: 'image/png' });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fileInput.files = dt.files;
+        previewImg.src = url;
+        previewContainer.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function clearResult() {
+      document.getElementById('result-section').style.display = 'none';
+      document.getElementById('result-grid').innerHTML = '';
+      Object.values(progressIntervals).forEach(clearInterval);
+      progressIntervals = {};
+    }
+
+    async function generateMultiAngle(imageUrl, variant) {
+      const btn = document.getElementById(`btn-angle-${variant}`);
+      const originalText = btn.innerHTML;
+      
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<div class="spinner" style="display:block;width:14px;height:14px;"></div> Generating angles...`;
+        
+        const desc = currentMode === 'beard' ? document.getElementById('beard-desc').value : document.getElementById('hair-desc').value;
+        
+        const formData = new FormData();
+        formData.append('image_base64', imageUrl);
+        formData.append('beard_desc', desc);
+
+        const response = await fetch(`${API_BASE}/multi-angle`, {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) throw new Error('Generation failed');
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `beard-multi-angle-${variant}.mp4`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        
+      } catch (err) {
+        showError("Multi-angle generation failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    let fbImageToPost = null;
+    let fbCaptionToPost = null;
+
+    async function postToFacebook(imageUrl, variant) {
+      fbImageToPost = imageUrl;
+      fbCaptionToPost = document.getElementById(`caption-${variant}`)?.value || "";
+      openFBModal();
+    }
+
+    async function openFBModal() {
+      const modal = document.getElementById('fb-modal');
+      const loader = document.getElementById('fb-loading');
+      const container = document.getElementById('fb-pages-container');
+      const results = document.getElementById('fb-results-container');
+      const confirmBtn = document.getElementById('btn-fb-confirm');
+      
+      modal.style.display = 'flex';
+      loader.style.display = 'block';
+      container.style.display = 'none';
+      results.style.display = 'none';
+      confirmBtn.style.display = 'none';
+      container.innerHTML = '';
+      
+      try {
+        const response = await fetch(`${window.location.origin}/fb/fetch_pages`);
+        if (!response.ok) {
+            const errData = await response.json();
+            throw new Error(errData.detail || "Failed to fetch pages. Please check if FB_USER_ACCESS_TOKEN is valid.");
+        }
+        
+        const pages = await response.json();
+        
+        if (pages.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:var(--muted); padding:1rem;">No managed pages found.</p>';
+        } else {
+            pages.forEach(page => {
+                const item = document.createElement('div');
+                item.className = 'fb-page-item';
+                item.innerHTML = `
+                    <input type="checkbox" name="fb_page_check" value="${page.id}" id="page-${page.id}">
+                    <label class="fb-page-name" for="page-${page.id}">${page.name}</label>
+                `;
+                item.onclick = (e) => {
+                    if (e.target.tagName !== 'INPUT') {
+                        const cb = item.querySelector('input');
+                        cb.checked = !cb.checked;
+                    }
+                };
+                container.appendChild(item);
+            });
+        }
+        
+        loader.style.display = 'none';
+        container.style.display = 'block';
+        confirmBtn.style.display = 'flex';
+        
+      } catch (err) {
+        loader.style.display = 'none';
+        container.style.display = 'block';
+        container.innerHTML = `<p style="text-align:center; color:#f87171; padding:1rem;">${err.message}</p>`;
+      }
+    }
+
+    function closeFBModal() {
+      document.getElementById('fb-modal').style.display = 'none';
+      fbImageToPost = null;
+      fbCaptionToPost = null;
+    }
+
+    async function confirmFBPosting() {
+      const checks = document.querySelectorAll('input[name="fb_page_check"]:checked');
+      if (checks.length === 0) {
+          alert("Please select at least one page.");
+          return;
+      }
+      
+      const pids = Array.from(checks).map(c => c.value).join(",");
+      const btn = document.getElementById('btn-fb-confirm');
+      const spinner = document.getElementById('fb-confirm-spinner');
+      const label = document.getElementById('fb-confirm-label');
+      const resultsContainer = document.getElementById('fb-results-container');
+      const pagesContainer = document.getElementById('fb-pages-container');
+      
+      btn.disabled = true;
+      spinner.style.display = 'inline-block';
+      label.textContent = "Posting to Facebook...";
+      
+      const formData = new FormData();
+      formData.append('image_base64', fbImageToPost);
+      formData.append('caption', fbCaptionToPost);
+      formData.append('page_ids', pids);
+      
+      try {
+        const response = await fetch(`${window.location.origin}/fb/post_multi`, {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        pagesContainer.style.display = 'none';
+        resultsContainer.style.display = 'block';
+        resultsContainer.innerHTML = '<strong>Results:</strong>';
+        
+        data.results.forEach(res => {
+            const item = document.createElement('div');
+            item.className = `res-item ${res.status === 'success' ? 'res-success' : 'res-error'}`;
+            item.innerHTML = `
+                <span>${res.page}</span>
+                <span>${res.status.toUpperCase()}</span>
+            `;
+            resultsContainer.appendChild(item);
+        });
+        
+        btn.style.display = 'none';
+        // Success message in status bar
+        showSuccessMessage("Facebook posting process completed!");
+        
+      } catch (err) {
+        alert("Error during posting: " + err.message);
+      } finally {
+        btn.disabled = false;
+        spinner.style.display = 'none';
+        label.textContent = "🚀 Post to Selected Pages";
+      }
+    }
+
+    function showSuccessMessage(msg) {
+        const bar = document.getElementById('status-bar');
+        bar.className = 'status-bar';
+        bar.style.background = 'rgba(34, 197, 94, 0.1)';
+        bar.style.borderColor = 'rgba(34, 197, 94, 0.3)';
+        bar.style.color = '#4ade80';
+        bar.innerHTML = '✅ ' + msg;
+        bar.style.display = 'flex';
+        setTimeout(() => bar.style.display = 'none', 5000);
+    }
+  </script>
+</body>
+
+</html>
